@@ -1,0 +1,872 @@
+type: collection.insomnia.rest/5.0
+schema_version: '5.1'
+name: Yandex Forms API v1
+meta:
+  id: wrk_4b7c98f06ceb415583518caac542c5d7
+  created: 1777969777619
+  modified: 1777969777619
+  description: "Коллекция по документации:\nhttps://yandex.ru/support/forms/ru/api-ref/about\n\nПеременные окружения:\n  token\
+    \        — OAuth-токен (Authorization: OAuth {{token}})\n  org_id       — ID организации Яндекс 360 (X-Org-Id)\n  cloud_org_id\
+    \ — ID организации Yandex Cloud (X-Cloud-Org-Id)"
+collection:
+- name: Формы
+  meta:
+    id: fld_6f9fa8ae32fd4a39a14c3342072c596e
+    created: 1777969777619
+    modified: 1777969777619
+    sortKey: -100
+  children:
+  - url: https://api.forms.yandex.net/v1/surveys/
+    name: Получить список форм
+    meta:
+      id: req_8bb1d716119945f1b55840dbb17f831c
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/surveys/'
+      sortKey: -50
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: page
+      value: '1'
+      disabled: false
+    - name: page_size
+      value: '50'
+      disabled: false
+  - url: https://api.forms.yandex.net/v1/surveys/
+    name: Создать форму
+    meta:
+      id: req_baf5f7a6156447d09ce4f5b9899f63bf
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: POST https://api.forms.yandex.net/v1/surveys/'
+      sortKey: -100
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": \"<название формы>\",\n  \"texts\": {\n    \"submit\": \"Отправить\",\n    \"title\": \"Спасибо\
+        \ за ответы!\",\n    \"subtitle\": \"Ваши ответы приняты.\"\n  }\n}"
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/
+    name: Получить форму
+    meta:
+      id: req_1d96b0507eb842f38f18bde5dd15b9ad
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/surveys/{surveyId}/'
+      sortKey: -150
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/
+    name: Изменить форму
+    meta:
+      id: req_ccc0531c728e443baeabf2608ecbed22
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: PATCH https://api.forms.yandex.net/v1/surveys/{surveyId}/'
+      sortKey: -200
+    method: PATCH
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": \"<новое название>\"\n}"
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/
+    name: Удалить форму
+    meta:
+      id: req_f7b9f1b0fbd14200835d13afef585561
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: DELETE https://api.forms.yandex.net/v1/surveys/{surveyId}/'
+      sortKey: -250
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/publish/
+    name: Опубликовать форму
+    meta:
+      id: req_b17075e4535c4acc96bf2eacc873ad3e
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: POST https://api.forms.yandex.net/v1/surveys/{surveyId}/publish/'
+      sortKey: -300
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/unpublish/
+    name: Снять форму с публикации
+    meta:
+      id: req_c27bd598ead74ca3aad44d95fee5c08d
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: POST https://api.forms.yandex.net/v1/surveys/{surveyId}/unpublish/'
+      sortKey: -350
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Вопросы
+  meta:
+    id: fld_aae5d19948564a2e92c7ccf589a7bf1f
+    created: 1777969777619
+    modified: 1777969777619
+    sortKey: -200
+  children:
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/
+    name: Получить список вопросов
+    meta:
+      id: req_982e6c6f79de4df09c6733671785130b
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/'
+      sortKey: -400
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/
+    name: Добавить вопрос
+    meta:
+      id: req_3e0c27e13b044ff69ad98239a8ddfe0c
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: POST https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/'
+      sortKey: -450
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"type\": \"string\",\n  \"label\": \"<текст вопроса>\",\n  \"placeholder\": \"<подсказка>\",\n  \"required\"\
+        : false\n}"
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/{questionId}/
+    name: Получить вопрос
+    meta:
+      id: req_d05e36c3d93744019182a2af3e8c13bb
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/{questionId}/'
+      sortKey: -500
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/{questionId}/
+    name: Изменить вопрос
+    meta:
+      id: req_218cef6b81bf4e01a0fa82470fc13d65
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: PATCH https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/{questionId}/'
+      sortKey: -550
+    method: PATCH
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"label\": \"<новый текст вопроса>\",\n  \"required\": true\n}"
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/{questionId}/
+    name: Удалить вопрос
+    meta:
+      id: req_22593cded20e4755b5bdd3a482032042
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: DELETE https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/{questionId}/'
+      sortKey: -600
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/{questionId}/move/
+    name: Переместить вопрос
+    meta:
+      id: req_89ea638b953b47d8961bd8cc6cd6d176
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: POST https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/{questionId}/move/'
+      sortKey: -650
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"page\": 1,\n  \"position\": 1\n}"
+- name: Ответы
+  meta:
+    id: fld_92b6f0557e8d42999d338b5f8c07efc9
+    created: 1777969777619
+    modified: 1777969777619
+    sortKey: -300
+  children:
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/answers
+    name: Получить ответы на форму
+    meta:
+      id: req_059921fbd0b04080a725a047cd7e31af
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/surveys/{surveyId}/answers'
+      sortKey: -700
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: page_size
+      value: '50'
+      disabled: false
+    - name: next_url
+      value: ''
+      disabled: true
+  - url: https://api.forms.yandex.net/v1/answers
+    name: Получить ответ по ID
+    meta:
+      id: req_e3d6936931bb4d618fbb2b4709f59e91
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/answers'
+      sortKey: -750
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: answer_id
+      value: <id ответа>
+      disabled: false
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/answers/export
+    name: Экспортировать ответы
+    meta:
+      id: req_6491190a7e04495abd6c4ead30717dfa
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: POST https://api.forms.yandex.net/v1/surveys/{surveyId}/answers/export'
+      sortKey: -800
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"format\": \"xlsx\"\n}"
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/answers/export-results
+    name: Получить результат экспорта ответов
+    meta:
+      id: req_8849a6ef7e2345ebb7aed8418e04e98e
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/surveys/{surveyId}/answers/export-results'
+      sortKey: -850
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: task_id
+      value: <id операции>
+      disabled: false
+- name: Заполнение формы
+  meta:
+    id: fld_2d06dbd902d1429aa757453074d38097
+    created: 1777969777619
+    modified: 1777969777619
+    sortKey: -400
+  children:
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/form
+    name: Отправить ответ в форму
+    meta:
+      id: req_30cb5309100a4e40b13449571061bc2d
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: POST https://api.forms.yandex.net/v1/surveys/{surveyId}/form'
+      sortKey: -900
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"<id-вопроса-1>\": \"<значение>\",\n  \"<id-вопроса-2>\": true,\n  \"<id-вопроса-3>\": 42\n}"
+- name: Файлы
+  meta:
+    id: fld_9aa5159960754c5bbae236305bb2223f
+    created: 1777969777619
+    modified: 1777969777619
+    sortKey: -500
+  children:
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/files
+    name: Загрузить файл для заполнения формы
+    meta:
+      id: req_075ed845ca0d45c3a973185cb3ba4afb
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: POST https://api.forms.yandex.net/v1/surveys/{surveyId}/files'
+      sortKey: -950
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.forms.yandex.net/v1/files
+    name: Скачать загруженный файл
+    meta:
+      id: req_1453a339753d4873b8547bfb7df11f46
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/files'
+      sortKey: -1000
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: path
+      value: <путь к файлу>
+      disabled: false
+- name: Изображения
+  meta:
+    id: fld_f2d779e2726f46beb095114db0b151a0
+    created: 1777969777619
+    modified: 1777969777619
+    sortKey: -600
+  children:
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/images/
+    name: Загрузить изображение для вопроса
+    meta:
+      id: req_9d0ef927c73942cfbd91d30e580c4a00
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: POST https://api.forms.yandex.net/v1/surveys/{surveyId}/images/'
+      sortKey: -1050
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Ключи
+  meta:
+    id: fld_d71077d957ee4f5fb02fe7cdce0c3f9c
+    created: 1777969777619
+    modified: 1777969777619
+    sortKey: -700
+  children:
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/
+    name: Получить список наборов ключей
+    meta:
+      id: req_e4169161b4a14cdc9668ebc2a44332d9
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/'
+      sortKey: -1100
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/
+    name: Создать набор ключей
+    meta:
+      id: req_448615ef276f41fd96317690bba70a6b
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: POST https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/'
+      sortKey: -1150
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": \"<название набора>\",\n  \"total\": 100,\n  \"is_enabled\": true\n}"
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/{keysetId}/
+    name: Получить настройки набора ключей
+    meta:
+      id: req_78541ca498384ecb90731e37cb220301
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/{keysetId}/'
+      sortKey: -1200
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/{keysetId}/
+    name: Изменить набор ключей
+    meta:
+      id: req_f1fd23b9820e4a9fa6c9ffe44020875f
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: PATCH https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/{keysetId}/'
+      sortKey: -1250
+    method: PATCH
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": \"<новое название>\",\n  \"is_enabled\": false\n}"
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/{keysetId}/
+    name: Удалить набор ключей
+    meta:
+      id: req_718cff5675104f8eb8ffc72587855a7c
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: DELETE https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/{keysetId}/'
+      sortKey: -1300
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/{keysetId}/download/
+    name: Скачать набор ключей (XLSX)
+    meta:
+      id: req_9a3e92213bbc437095067ec1520d8874
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/{keysetId}/download/'
+      sortKey: -1350
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Операции
+  meta:
+    id: fld_19a9ba8597f14962b948d7a671cfd593
+    created: 1777969777619
+    modified: 1777969777619
+    sortKey: -800
+  children:
+  - url: https://api.forms.yandex.net/v1/operations/{operationId}
+    name: Получить статус операции
+    meta:
+      id: req_89c562a084b54e02a8ae652f0fe0b08b
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/operations/{operationId}'
+      sortKey: -1400
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Пользователи
+  meta:
+    id: fld_9ca0dc41c8954c68942b6c99ca1e0fda
+    created: 1777969777619
+    modified: 1777969777619
+    sortKey: -900
+  children:
+  - url: https://api.forms.yandex.net/v1/users/me/
+    name: Получить информацию о текущем пользователе
+    meta:
+      id: req_e94136f10fe84e45963936aa9baa44bb
+      created: 1777969777619
+      modified: 1777969777619
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/support/forms/ru/api-ref/
+
+        Метод: GET https://api.forms.yandex.net/v1/users/me/'
+      sortKey: -1450
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: X-Org-Id
+      value: '{{org_id}}'
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true

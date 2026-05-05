@@ -1,0 +1,1358 @@
+{
+  "info": {
+    "_postman_id": "1395aaa4-cd5f-4b73-b71e-0775ff1c300b",
+    "name": "Yandex Forms API v1",
+    "description": "Коллекция по документации:\nhttps://yandex.ru/support/forms/ru/api-ref/about\n\nПеременные коллекции:\n  base_url     = https://api.forms.yandex.net\n  token        = OAuth-токен\n  org_id       = ID организации Яндекс 360\n  cloud_org_id = ID организации Yandex Cloud",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "forms-api-v1"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://api.forms.yandex.net"
+    },
+    {
+      "key": "token",
+      "value": "<твой OAuth-токен>"
+    },
+    {
+      "key": "org_id",
+      "value": "<ID организации>"
+    },
+    {
+      "key": "cloud_org_id",
+      "value": "<ID организации Yandex Cloud>"
+    }
+  ],
+  "item": [
+    {
+      "name": "Формы",
+      "_postman_id": "c72914b4-ab69-47a5-8f80-b5227f16e123",
+      "item": [
+        {
+          "name": "Получить список форм",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/?page=1&page_size=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "page_size",
+                  "value": "50",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "baca124b-8b87-4e0d-8485-e727f032fa10"
+        },
+        {
+          "name": "Создать форму",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<название формы>\",\n  \"texts\": {\n    \"submit\": \"Отправить\",\n    \"title\": \"Спасибо за ответы!\",\n    \"subtitle\": \"Ваши ответы приняты.\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "ae0eed20-2e52-414f-99ed-9b04aed9341b"
+        },
+        {
+          "name": "Получить форму",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "a09b34da-7a52-403f-be3f-a31f597d6c6b"
+        },
+        {
+          "name": "Изменить форму",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<новое название>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "b71adbf3-ad65-4c4e-8790-04b4123bd76f"
+        },
+        {
+          "name": "Удалить форму",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "30430f70-d643-4a46-8e5c-83f00c7a553e"
+        },
+        {
+          "name": "Опубликовать форму",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/publish/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "publish"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "77062ad6-fbf1-4cc9-b06c-16ae220e11e5"
+        },
+        {
+          "name": "Снять форму с публикации",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/unpublish/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "unpublish"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "e451c30b-c852-42c2-861f-697a4e112181"
+        }
+      ]
+    },
+    {
+      "name": "Вопросы",
+      "_postman_id": "a547541f-068e-41e4-94ca-672b9f0f1698",
+      "item": [
+        {
+          "name": "Получить список вопросов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "questions"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "4cd06e97-81b4-4d7a-9b8e-1c1dd7d3fb17"
+        },
+        {
+          "name": "Добавить вопрос",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "questions"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"string\",\n  \"label\": \"<текст вопроса>\",\n  \"placeholder\": \"<подсказка>\",\n  \"required\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "c3439037-fb7f-4e68-8d82-07970f56c893"
+        },
+        {
+          "name": "Получить вопрос",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/{questionId}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "questions",
+                "{questionId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                },
+                {
+                  "key": "questionId",
+                  "value": "<questionId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "a1ede0bd-df04-48dd-afc6-5f917d4d2867"
+        },
+        {
+          "name": "Изменить вопрос",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/{questionId}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "questions",
+                "{questionId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                },
+                {
+                  "key": "questionId",
+                  "value": "<questionId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"<новый текст вопроса>\",\n  \"required\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "840cacd6-844a-43ef-b221-3e90e6e8dea7"
+        },
+        {
+          "name": "Удалить вопрос",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/{questionId}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "questions",
+                "{questionId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                },
+                {
+                  "key": "questionId",
+                  "value": "<questionId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "898ef69a-75a6-4112-9892-45d20c484025"
+        },
+        {
+          "name": "Переместить вопрос",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/questions/{questionId}/move/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "questions",
+                "{questionId}",
+                "move"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                },
+                {
+                  "key": "questionId",
+                  "value": "<questionId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"page\": 1,\n  \"position\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "6906f069-7e68-4e7c-94a9-8128d0678b5f"
+        }
+      ]
+    },
+    {
+      "name": "Ответы",
+      "_postman_id": "1f05bd7d-51d7-4cd7-b7de-29701614d7ea",
+      "item": [
+        {
+          "name": "Получить ответы на форму",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/answers?page_size=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "page_size",
+                  "value": "50",
+                  "disabled": false
+                },
+                {
+                  "key": "next_url",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "1c7fb2df-a017-476b-869e-ba943a62a7b0"
+        },
+        {
+          "name": "Получить ответ по ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/answers?answer_id=<id ответа>",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "answers"
+              ],
+              "query": [
+                {
+                  "key": "answer_id",
+                  "value": "<id ответа>",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "b31a91c0-0abd-454f-a158-c782c3870a2f"
+        },
+        {
+          "name": "Экспортировать ответы",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/answers/export",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "answers",
+                "export"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"format\": \"xlsx\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "c8178129-2458-4094-9c26-e65eba42ec0b"
+        },
+        {
+          "name": "Получить результат экспорта ответов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/answers/export-results?task_id=<id операции>",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "answers",
+                "export-results"
+              ],
+              "query": [
+                {
+                  "key": "task_id",
+                  "value": "<id операции>",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "6d08edf9-5d48-4de4-b65a-412ae017086c"
+        }
+      ]
+    },
+    {
+      "name": "Заполнение формы",
+      "_postman_id": "9f231743-2ff6-46cb-9e22-50f215b9af39",
+      "item": [
+        {
+          "name": "Отправить ответ в форму",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/form",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "form"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"<id-вопроса-1>\": \"<значение>\",\n  \"<id-вопроса-2>\": true,\n  \"<id-вопроса-3>\": 42\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "043ae736-129b-4f23-87ce-5faf4597cad2"
+        }
+      ]
+    },
+    {
+      "name": "Файлы",
+      "_postman_id": "d8fd6e36-b51d-4f1e-a119-6e6e4ac133df",
+      "item": [
+        {
+          "name": "Загрузить файл для заполнения формы",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "files"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "a51b4652-776a-4299-b628-5ff0be5c1680"
+        },
+        {
+          "name": "Скачать загруженный файл",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/files?path=<путь к файлу>",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "files"
+              ],
+              "query": [
+                {
+                  "key": "path",
+                  "value": "<путь к файлу>",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "18272a77-ebb5-4bca-82ef-d0efb14c6d83"
+        }
+      ]
+    },
+    {
+      "name": "Изображения",
+      "_postman_id": "e445a019-6265-40aa-b2bf-cefbdd6c7d7d",
+      "item": [
+        {
+          "name": "Загрузить изображение для вопроса",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/images/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "images"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "c0eac112-b3c6-43c6-a053-1a045296f3ce"
+        }
+      ]
+    },
+    {
+      "name": "Ключи",
+      "_postman_id": "10fbd29d-b36c-4fd0-bd0b-5a0912ba34d3",
+      "item": [
+        {
+          "name": "Получить список наборов ключей",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "keysets"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "b4d1ee68-5acc-4d64-99ae-5ec0a98a5a8e"
+        },
+        {
+          "name": "Создать набор ключей",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "keysets"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<название набора>\",\n  \"total\": 100,\n  \"is_enabled\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "dc48a703-1101-4a4a-b7db-05bad5f619db"
+        },
+        {
+          "name": "Получить настройки набора ключей",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/{keysetId}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "keysets",
+                "{keysetId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                },
+                {
+                  "key": "keysetId",
+                  "value": "<keysetId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "b90b7b44-a8a5-4446-bf6e-4dcbdeea98de"
+        },
+        {
+          "name": "Изменить набор ключей",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/{keysetId}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "keysets",
+                "{keysetId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                },
+                {
+                  "key": "keysetId",
+                  "value": "<keysetId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<новое название>\",\n  \"is_enabled\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "4b2c843a-b2a3-4aa5-b541-f0db5465cdca"
+        },
+        {
+          "name": "Удалить набор ключей",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/{keysetId}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "keysets",
+                "{keysetId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                },
+                {
+                  "key": "keysetId",
+                  "value": "<keysetId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "752b6360-408e-45d1-b842-ba702c4ae501"
+        },
+        {
+          "name": "Скачать набор ключей (XLSX)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/surveys/{surveyId}/keysets/{keysetId}/download/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "surveys",
+                "{surveyId}",
+                "keysets",
+                "{keysetId}",
+                "download"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "surveyId",
+                  "value": "<surveyId>"
+                },
+                {
+                  "key": "keysetId",
+                  "value": "<keysetId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "cc3df5d9-7a6c-4db1-94df-8f878de3f757"
+        }
+      ]
+    },
+    {
+      "name": "Операции",
+      "_postman_id": "3a06a235-be08-4f8f-9039-e24699c08e93",
+      "item": [
+        {
+          "name": "Получить статус операции",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/operations/{operationId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "operations",
+                "{operationId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "operationId",
+                  "value": "<operationId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "be741285-a838-4872-b521-54710b0352e1"
+        }
+      ]
+    },
+    {
+      "name": "Пользователи",
+      "_postman_id": "82a6e90c-1d65-4b4b-812f-155279b6590e",
+      "item": [
+        {
+          "name": "Получить информацию о текущем пользователе",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "X-Org-Id",
+                "value": "{{org_id}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api.forms.yandex.net/v1/users/me/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                "me"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Документация: https://yandex.ru/support/forms/ru/api-ref/"
+          },
+          "response": [],
+          "_postman_id": "0c505d1a-10f9-407f-aed7-fb7ad4ab4e8a"
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "oauth2",
+    "oauth2": [
+      {
+        "key": "addTokenTo",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  }
+}
